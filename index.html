@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 😈💘</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #ff5f9e, #1a001a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Comic Sans MS", "Arial Rounded MT Bold", cursive;
+      overflow: hidden;
+      color: white;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      padding: 2.5rem;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(255, 77, 109, 0.7);
+      max-width: 400px;
+      animation: pulse 2s infinite;
+      position: relative;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    h1 {
+      color: #ffb3c6;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 10px #ff4d6d;
+      position: relative;
+      animation: textSpin 5s linear infinite;
+    }
+
+    @keyframes textSpin {
+      0% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+      100% { transform: rotate(-3deg); }
+    }
+
+    p { font-size: 1.1rem; margin-bottom: 1.8rem; }
+    
+    button {
+      padding: 0.8rem 1.8rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      margin: 0.4rem;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    button:hover { animation: wiggle 0.3s ease infinite; }
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(5deg); }
+      50% { transform: rotate(-5deg); }
+      75% { transform: rotate(5deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+      color: white;
+      box-shadow: 0 0 15px rgba(255, 77, 109, 0.9);
+    }
+
+    #noBtn {
+      background: #333;
+      color: #ccc;
+      position: absolute;
+    }
+
+    .chaos-text {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      min-height: 1.2em;
+    }
+
+    .heart, .sparkle, .bouncing-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+    }
+
+    .sparkle {
+      font-size: 18px;
+      color: #fff700;
+      text-shadow: 0 0 8px #fff700;
+      animation: sparkleTwinkle 1.2s infinite alternate;
+    }
+
+    @keyframes sparkleTwinkle {
+      from { opacity: 0.4; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1.3); }
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) rotate(0deg); opacity: 1; }
+      to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>💘 IMPORTANT QUESTION 💘</h1>
+    <p>Akeera, will you be my Valentine???</p>
+    <div class="chaos-text" id="chaosText"></div>
+    <button id="yesBtn">YES 😍</button>
+    <button id="noBtn">no 😐</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const chaosText = document.getElementById("chaosText");
+    let yesScale = 1;
+
+    const noMessages = [
+      "wait wait WAIT 😳",
+      "why would you even try that",
+      "this button does not support negativity",
+      "bold of you to assume no is an option",
+      "be serious rn",
+      "the universe says no to your no",
+      "emotionally unavailable button"
+    ];
+
+    // Move NO button randomly
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      chaosText.textContent =
+        noMessages[Math.floor(Math.random() * noMessages.length)];
+
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+    });
+
+    // YES button click
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div class="card">
+          <h1>💖 YOU SAID YES 💖</h1>
+          <p>I knew it. I felt it in my soul.</p>
+          <p>Thank you for choosing chaos,<br>romance,<br>and me 💘</p>
+          <p>Happy Valentine’s Day 😘</p>
+        </div>
+      `;
+      explodeHearts();
+      sparkleEffect();
+      bouncingHearts();
+    });
+
+    // Floating hearts
+    function explodeHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = Math.random() > 0.5 ? "💖" : "💘";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-20px";
+        heart.style.animation = `float ${Math.random()*2 + 3}s linear forwards`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 200);
+    }
+
+    // Sparkles
+    function sparkleEffect() {
+      setInterval(() => {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.textContent = "✨";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.bottom = "-10px";
+        sparkle.style.animationDuration = Math.random() * 2 + 2 + "s";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 4000);
+      }, 300);
+    }
+
+    // Bouncing hearts around the screen
+    function bouncingHearts() {
+      setInterval(() => {
+        const bh = document.createElement("div");
+        bh.className = "bouncing-heart";
+        bh.textContent = Math.random() > 0.5 ? "💘" : "💖";
+        bh.style.left = Math.random() * window.innerWidth + "px";
+        bh.style.top = Math.random() * window.innerHeight + "px";
+        bh.style.fontSize = (20 + Math.random()*20) + "px";
+
+        let dx = (Math.random() - 0.5) * 4;
+        let dy = (Math.random() - 0.5) * 4;
+
+        function move() {
+          let x = parseFloat(bh.style.left);
+          let y = parseFloat(bh.style.top);
+
+          if (x + dx < 0 || x + dx > window.innerWidth - 20) dx = -dx;
+          if (y + dy < 0 || y + dy > window.innerHeight - 20) dy = -dy;
+
+          bh.style.left = x + dx + "px";
+          bh.style.top = y + dy + "px";
+
+          requestAnimationFrame(move);
+        }
+
+        document.body.appendChild(bh);
+        move();
+        setTimeout(() => bh.remove(), 7000);
+      }, 400);
+    }
+  </script>
+</body>
+</html>
